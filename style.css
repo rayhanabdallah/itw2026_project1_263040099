@@ -1,0 +1,143 @@
+/* naro semua yg basic basic disini. warna bg, text, font, transisi dll */
+:root {
+    --bg: #08090b;
+    --text: #f5f5f7;
+    --muted: #a1a1aa;
+    --accent: #6ea8fe;
+    --accent-soft: #a9c8ff;
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --max-width: 72rem;
+    --pad: clamp(1.25rem, 5vw, 4.5rem);
+    --ease: 220ms ease-out;
+}
+
+*,
+*::before,
+*::after {
+    /*biar semua element punya box-sizing border-box biar gampang ngatur padding sama margin */
+    box-sizing: border-box; } 
+    /* biar waktu scroll smooth atau pas klik navbar smooth ada animasi keatas */
+    html { scroll-behavior: smooth; }
+
+    body {
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.5;
+}
+
+a {
+    /* biar ga biru jadi dibikin inherit supaya ngikut warna yg udh dipasang */
+    color: inherit; 
+    /* ngilangin garis bawah biar clean */
+    text-decoration: none; 
+}
+
+.container {
+    width: min(100% - (2 * var(--pad)), var(--max-width));
+    margin-inline: auto;
+}
+
+.nav {
+    display: flex;
+    min-height: 4.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.wordmark {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+.nav-panel,
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+/* nambahin gap buat navbar */
+.nav-panel {
+    gap: clamp(1.25rem, 3vw, 3.5rem);
+}
+
+/* ngasih gap buat nav links */
+.nav-links {
+    gap: clamp(1rem, 2vw, 2rem);
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    transition: color var(--ease);
+}
+
+/* supaya warna berubah saat dihover */
+.nav-links a:hover {
+    color: var(--text);
+}
+
+.button {
+    display :inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75em;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: transform var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    background-color: var(--border-strong);
+    color: var(--text);
+}
+
+.button-outline:hover {
+    background-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+.button-small {
+    min-height: 2.5rem;
+    padding: 0.55rem 1rem;
+}
+
+/* buat tombol tab */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* responsive buat hp yg layarnya kecil unfer 768px */
+@media (max-width: 768px) {
+    .nav {
+        flex-wrap: wrap;
+        padding-block: 0.75rem;
+    }
+
+.nav-panel {
+        width: 100%;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+.nav-links {
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+    }
+}
