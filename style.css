@@ -17,6 +17,7 @@
 *::after {
     /*biar semua element punya box-sizing border-box biar gampang ngatur padding sama margin */
     box-sizing: border-box; } 
+    
     /* biar waktu scroll smooth atau pas klik navbar smooth ada animasi keatas */
     html { scroll-behavior: smooth; }
 
@@ -84,6 +85,10 @@ a {
     color: var(--text);
 }
 
+.accent {
+    color: var(--accent);
+}
+
 .button {
     display :inline-flex;
     min-height: 3rem;
@@ -108,13 +113,46 @@ a {
 }
 
 .button-outline:hover {
-    background-color: var(--accent);
+    background-color: var(--bg);
     color: var(--accent-soft);
 }
 
-.button-small {
-    min-height: 2.5rem;
-    padding: 0.55rem 1rem;
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.button-primary {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.button-primary:hover {
+    background-color: var(--accent-soft);
+    color: var(--bg);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.hero-copy {
+    flex: 1;
+}
+
+.hero-image {
+    width: 300px;
+    max-width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 20px;
+    flex-shrink: 0;
 }
 
 /* buat tombol tab */
@@ -139,5 +177,10 @@ a {
 .nav-links {
         flex-wrap: wrap;
         gap: 0.75rem 1rem;
+    }
+
+.hero {
+    flex-direction: column-reverse;
+    text-align: center;
     }
 }
