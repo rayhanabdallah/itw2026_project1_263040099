@@ -665,48 +665,49 @@ a {
     }
 }
 
-/* footer @copyright */
+/* footer @copyright ganti biar keliatan kalo itu bisa di klik */
 .site-footer {
     border-top: 1px solid var(--border);
     background-color: var(--bg-soft);
-    padding-block: 1.75rem;
+    padding-block: 1.75rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-inner {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-.footer-copy {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.85rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
 }
 
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 1.25rem;
+    gap: 0.65rem;
 }
 
 .footer-links a {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 500;
-    transition: color var(--ease);
+    transition: color var(--ease), border-color var(--ease), background-color var(--ease);
 }
 
 .footer-links a:hover {
     color: var(--text);
+    border-color: var(--border-strong);
+    background-color: rgba(255, 255, 255, 0.03);
 }
 
-.footer-links svg {
-    flex-shrink: 0;
+@media (min-width: 640px) {
+    .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
 }
