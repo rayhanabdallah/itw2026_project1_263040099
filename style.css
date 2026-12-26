@@ -1,48 +1,85 @@
-/* naro semua yg basic basic disini. warna bg, text, font, transisi dll */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* naro semua variabel yang diperluin */
 :root {
     --bg: #08090b;
+    --bg-soft: #111318;
+    --card: #171a21;
     --text: #f5f5f7;
     --muted: #a1a1aa;
+    --faint: #666a73;
     --accent: #6ea8fe;
     --accent-soft: #a9c8ff;
+    --border: rgba(255, 255, 255, 0.1);
     --border-strong: rgba(255, 255, 255, 0.2);
     --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --max-width: 72rem;
     --pad: clamp(1.25rem, 5vw, 4.5rem);
+    --radius: 1.5rem;
     --ease: 220ms ease-out;
 }
 
+/* ngitung ukuran kotak (udah termasuk padding & border biar layout ngga luber) */
 *,
 *::before,
 *::after {
-    /*biar semua element punya box-sizing border-box biar gampang ngatur padding sama margin */
-    box-sizing: border-box; } 
-    
-    /* biar waktu scroll smooth atau pas klik navbar smooth ada animasi keatas */
-    html { scroll-behavior: smooth; }
+    box-sizing: border-box;
+}
 
-    body {
+/* biar smooth dan biar gaada scrollbar (clean) */
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+/* ngasih default seluruh halaman */
+body {
     min-width: 320px;
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
+/* biar fullsize dan gaada ruang dibawah jadi pake block */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* biar warnanya ngikutin warna default yg barusan di set */
 a {
-    /* biar ga biru jadi dibikin inherit supaya ngikut warna yg udh dipasang */
-    color: inherit; 
-    /* ngilangin garis bawah biar clean */
-    text-decoration: none; 
+    color: inherit;
+    text-decoration: none;
 }
 
+.accent {
+    color: var(--accent);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* pembungkus biar isi halaman punya batas lebar maksimal dan selalu di tengah layar */
 .container {
     width: min(100% - (2 * var(--pad)), var(--max-width));
     margin-inline: auto;
 }
 
+/* Header & Navbar */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+    background-color: rgba(8, 9, 11, 0.72);
+    backdrop-filter: blur(18px);
+}
+
+/* Merapikan logo di kiri nav dan menu di kanan biar dalam satu baris */
 .nav {
     display: flex;
     min-height: 4.75rem;
@@ -51,28 +88,30 @@ a {
     gap: 1rem;
 }
 
+/* logo navbar */
 .wordmark {
     font-size: 1.45rem;
-    font-weight: 800;
-    letter-spacing: 0.01em;
+    font-weight: 700;
+    letter-spacing: -0.04em;
 }
 
+/* sejajarin isi panel menu dan link-linknya secara horizontal */
 .nav-panel,
 .nav-links {
     display: flex;
     align-items: center;
 }
 
-/* nambahin gap buat navbar */
+/* Jarak fleksibel yang otomatis menyesuaikan lebar layar */
 .nav-panel {
     gap: clamp(1.25rem, 3vw, 3.5rem);
 }
 
-/* ngasih gap buat nav links */
 .nav-links {
     gap: clamp(1rem, 2vw, 2rem);
 }
 
+/* warna link jadi abu abu dan jadi warna default (putih) waktu di hover cursor */
 .nav-links a {
     color: var(--muted);
     font-size: 0.78rem;
@@ -80,51 +119,37 @@ a {
     transition: color var(--ease);
 }
 
-/* supaya warna berubah saat dihover */
 .nav-links a:hover {
     color: var(--text);
 }
 
-.accent {
-    color: var(--accent);
+/* hide hamburger di desktop */
+.menu-toggle,
+.menu-button {
+    display: none;
 }
 
+/* biar button bentuk capsule */
 .button {
-    display :inline-flex;
+    display: inline-flex;
     min-height: 3rem;
     align-items: center;
     justify-content: center;
-    gap: 0.75em;
+    gap: 0.65rem;
     border: 1px solid transparent;
     border-radius: 999px;
-    padding: 0.7rem 1.2rem;
+    padding: 0.7rem 1.25rem;
     font-size: 0.8rem;
     font-weight: 600;
-    transition: transform var(--ease), background-color var(--ease), color var(--ease);
+    transition: transform var(--ease), background-color var(--ease), border-color var(--ease), color var(--ease);
 }
 
+/* efek tombol biar keangkat waktu di hover cursor */
 .button:hover {
     transform: translateY(-2px);
 }
 
-.button-outline {
-    background-color: var(--border-strong);
-    color: var(--text);
-}
-
-.button-outline:hover {
-    background-color: var(--bg);
-    color: var(--accent-soft);
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 1.75rem;
-}
-
+/* tombol my projects: latar putih dengan teks hitam */
 .button-primary {
     background-color: var(--text);
     color: var(--bg);
@@ -132,55 +157,374 @@ a {
 
 .button-primary:hover {
     background-color: var(--accent-soft);
-    color: var(--bg);
 }
 
+/* tombol contact me: transparan dengan garis tepi tipis */
+.button-ghost {
+    border-color: var(--border-strong);
+    background-color: transparent;
+    color: var(--text);
+}
+
+.button-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+/* hero: 2 kolom (teks di kiri, foto di kanan) */
 .hero {
-    display: flex;
+    display: grid;
+    min-height: calc(100svh - 4.75rem);
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 48px;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 
-.hero-copy {
-    flex: 1;
+/* teks kecil huruf kapital di atas judul utama */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
-.hero-image {
-    width: 300px;
-    max-width: 100%;
-    aspect-ratio: 1/1;
+/* judul besar Hero */
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.15rem, 6.2vw, 5.4rem);
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -0.05em;
+}
+
+/* paragraf pengantar di bawah judul Hero */
+.hero-description {
+    max-width: 34rem;
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+}
+
+/* wadah dua tombol di Hero */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+}
+
+/* area kanan Hero untuk menempatkan bingkai foto di tengah */
+.hero-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+/* bingkai foto: sudut melengkung & memotong bagian foto yang keluar bingkai */
+.hero-photo-frame {
+    width: min(100%, 24rem);
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background-color: var(--card);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* foto mengisi bingkai dengan rasio 4:5 tanpa gepeng */
+.hero-photo-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 20px;
-    flex-shrink: 0;
+    object-position: center;
 }
 
-/* buat tombol tab */
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+/* jarak atas-bawah untuk setiap bagian halaman */
+.section {
+    padding-block: clamp(3.5rem, 9vw, 8rem);
 }
 
-/* responsive buat hp yg layarnya kecil unfer 768px */
+/* warna latar alternatif agar tiap bagian terlihat jelas batasnya */
+.section-alt {
+    background-color: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* layout 2 kolom untuk About, Experience, dan Projects */
+.editorial-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+/* label nomor kecil di atas judul section (01 / About dll) */
+.section-index {
+    margin: 0 0 1rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* judul besar di tiap section */
+.section h2 {
+    margin: 0;
+    font-size: clamp(1.85rem, 4.5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+/* paragraf pembuka dibuat lebih besar & terang, paragraf berikutnya lebih redup */
+.about-copy .lead {
+    margin: 0 0 1rem;
+    color: var(--text);
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    line-height: 1.35;
+}
+
+.about-copy p:not(.lead) {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* bagian contact: 2 kolom (kiri info kontak, kanan kotak form) */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+}
+
+.contact-copy {
+    max-width: 28rem;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+}
+
+/* daftar link kontak (reset gaya miring bawaan tag address) */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: 1.75rem;
+    font-style: normal;
+}
+
+.contact-links a {
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color var(--ease);
+}
+
+.contact-links a:hover {
+    color: var(--accent);
+}
+
+/* kartu pembungkus form pesan */
+.contact-form {
+    display: grid;
+    gap: 1.15rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--bg-soft);
+}
+
+/* pasangan label dan kotak input */
+.field {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.field label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* gaya kolom input dan textarea */
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.92rem;
+    transition: border-color var(--ease);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--faint);
+}
+
+/* garis tepi menyala biru saat kolom sedang diketik */
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 7.5rem;
+}
+
+.contact-form button {
+    font: inherit;
+    cursor: pointer;
+    justify-self: start;
+}
+
+/* Tampilan tablet & HP (lebar 850px ke bawah): semua grid jadi 1 kolom dan foto pindah ke atas */
+@media (max-width: 850px) {
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding-block: 2rem 3.5rem;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .hero-photo-frame {
+        width: min(100%, 14.5rem);
+    }
+
+    .hero-photo-frame img {
+        aspect-ratio: 1 / 1;
+        object-position: center 20%;
+    }
+
+    .editorial-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* tampilan hp (lebar 768px ke bawah) */
 @media (max-width: 768px) {
+    /* Jadi patokan posisi agar dropdown menu pas sejajar dengan lebar container */
     .nav {
-        flex-wrap: wrap;
-        padding-block: 0.75rem;
+        position: relative;
+        min-height: 4rem;
     }
 
-.nav-panel {
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* kotak tombol hamburger */
+    .menu-button {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        gap: 6px;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        cursor: pointer;
+        transition: border-color var(--ease), background-color var(--ease);
+    }
+
+    /* dua line ikon di dalam tombol hamburger */
+    .menu-button span {
+        display: block;
+        width: 1.15rem;
+        height: 2px;
+        border-radius: 999px;
+        background-color: var(--text);
+        transition: transform var(--ease);
+    }
+
+    /* ngasih outline hamburger waktu di klik */
+    .menu-toggle:checked + .menu-button {
+        border-color: var(--border-strong);
+        background-color: var(--bg-soft);
+    }
+
+    /* animasi x line atas hamburger */
+    .menu-toggle:checked + .menu-button span:nth-of-type(1) {
+        transform: translateY(4px) rotate(45deg);
+    }
+
+    /* animasi x line bawah hamburger */
+    .menu-toggle:checked + .menu-button span:nth-of-type(2) {
+        transform: translateY(-4px) rotate(-45deg);
+    }
+
+    /* panel menu hamburger kondisi none biar cmn hamburger doang */
+    .nav-panel {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 0.75rem 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background-color: rgba(17, 19, 24, 0.96);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* munculin menu waktu di klik hamburgernya */
+    .menu-toggle:checked ~ .nav-panel {
+        display: block;
+    }
+
+    /* biar menunya nyusun kebawah rapih */
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    .nav-links a {
+        display: block;
+        padding-block: 0.65rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Tampilan hp layar lebar 520px ke bawah, teks rapat, lebarkan tombol 100% */
+@media (max-width: 520px) {
+    .eyebrow {
+        margin-bottom: 0.85rem;
+    }
+
+    .hero-description {
+        margin-top: 1rem;
+    }
+
+    .hero-actions {
+        margin-top: 1.5rem;
+    }
+
+    .hero-actions .button {
         width: 100%;
-        justify-content: space-between;
-        gap: 1rem;
-    }
-
-.nav-links {
-        flex-wrap: wrap;
-        gap: 0.75rem 1rem;
-    }
-
-.hero {
-    flex-direction: column-reverse;
-    text-align: center;
     }
 }

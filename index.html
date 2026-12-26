@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang=id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,64 +7,144 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
     <header class="site-header">
         <nav class="nav container" aria-label="Main Navigation">
-            <a class="wordmark" href="#top" aria-label="Rayhan Abdallah, kembali ke awal halaman">Rayhan <span class="accent">Abdallah</span>
+            <a class="wordmark" href="#top" aria-label="Rayhan Abdallah">
+                Rayhan<span class="accent"> Abdallah</span>
             </a>
+            <input class="menu-toggle" type="checkbox" id="menu-toggle">
+            <label class="menu-button" for="menu-toggle" aria-controls="primary-menu" aria-label="Buka navigasi">
+                <span></span><span></span>
+            </label>
 
             <div class="nav-panel" id="primary-menu">
-        <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#interests">Expertise</a>
-        <a href="#journey">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        </div>
-    </div>
-    </nav>
+                <div class="nav-links">
+                    <a href="#top">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </nav>
     </header>
 
-<main id="top">
+    <main>
         <section class="hero container" aria-labelledby="hero-title">
-            <!-- teks, tombol -->
             <div class="hero-copy">
-                <p class="hero-title">Hi, I'm Rayhan Abdallah</p>
-                <h1 class="hero-title" id="hero-title">
-                    Exploring <span class="accent">Intelligence.</span><br>Building the Future.
+                <p class="eyebrow">
+                    Hi, I'm Rayhan Abdallah
+                </p>
+
+                <h1 id="hero-title">
+                    Exploring <span class="accent">Intelligence.</span><br>
+                    Building the Future.
                 </h1>
+
                 <p class="hero-description">
                     I am a passionate AI and software engineer with a strong background in developing innovative solutions. I specialize in machine learning, natural language processing, and full-stack development.
                 </p>
 
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#projects">
-                        Explore My Work <span aria-hidden="true">↓</span>
-                    </a>
-                    <a class="button button-outline" href="#contact">
-                        Get in Touch <span aria-hidden="true">↗</span>
-                    </a>
+                    <a class="button button-primary" href="#projects">My Projects</a>
+                    <a class="button button-ghost" href="#contact">Contact Me</a>
                 </div>
             </div>
 
-            <!-- foto -->
-            <img class="hero-image" src="img/rayhan2.jpeg" alt="Rayhan Abdallah">
+            <div class="hero-visual">
+                <div class="visual-glow" aria-hidden="true"></div>
+                <figure class="hero-photo-frame">
+                    <img src="img/rayhan2.jpeg" alt="Foto profil Rayhan Abdallah">
+                </figure>
+            </div>
         </section>
-        
-        <!-- About -->
-        <section class="section section-alt" id="about" aria-labelledby="about_title">
-            <div class="container about_grid">
-                <div class="about-heading">
-                    <p class="section-label">01 / About</p>
-                    <h2 id="about-title">Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, dolorum.</h2>
-                </div>
 
+        <!-- 01: About -->
+        <section class="section section-alt" id="about" aria-labelledby="about-title">
+            <div class="container editorial-grid">
+                <div>
+                    <p class="section-index">01 / About</p>
+                    <h2 id="about-title">About<span class="muted"> me</span></h2>
+                </div>
                 <div class="about-copy">
                     <p class="lead">
-                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maxime debitis eligendi sapiente pariatur doloribus, quibusdam possimus eum ab obcaecati voluptatibus.
+                        I am an Informatics Engineering student at Universitas Pasundan exploring Artificial Intelligence and Software Engineering.
                     </p>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sit, impedit!</p>
+                    <p>
+                        I enjoy turning curiosity into working experiments from exploring machine learning and large language models to building clean, responsive web applications and automation tools that solve real problems.
+                    </p>
                 </div>
+            </div>
+        </section>
+
+        <!-- 02: Experience -->
+        <section class="section" id="experience" aria-labelledby="experience-title">
+            <div class="container editorial-grid">
+                <div>
+                    <p class="section-index">02 / Experience</p>
+                    <h2 id="experience-title">My<span class="muted"> experience</span></h2>
+                </div>
+                <div class="about-copy">
+                    <p class="lead">
+                        Hands-on programs, technical bootcamps, and campus tech communities that shape how I build.
+                    </p>
+                    <p>
+                        Through learning tracks in AI Agents (Hacktiv8), Software Engineering (RevoU), and Machine Learning activities with GDG on Campus Universitas Pasundan, I continuously sharpen my engineering fundamentals and problem-solving skills.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: Projects -->
+        <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+            <div class="container editorial-grid">
+                <div>
+                    <p class="section-index">03 / Projects</p>
+                    <h2 id="projects-title">Recent<span class="muted"> Projects</span></h2>
+                </div>
+                <div class="about-copy">
+                    <p class="lead">
+                        Selected experiments and applications built across AI workflows, automation, and the web.
+                    </p>
+                    <p>
+                        Every project starts with a practical problem—whether it is streamlining repetitive tasks with bots, experimenting with LLM-powered assistants, or crafting interfaces that feel fast and intuitive.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04: Contact -->
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <p class="section-index">04 / Contact</p>
+                    <h2 id="contact-title">Get in<span class="muted"> touch</span></h2>
+                    <p class="contact-copy">
+                        Always open to discussing new ideas, collaborating on projects, or chatting about AI and software engineering. Feel free to drop a message or reach out directly via email.
+                    </p>
+
+                    <address class="contact-links">
+                        <a href="mailto:rayhanabdallah.dev@gmail.com">rayhanabdallah.dev@gmail.com</a>
+                    </address>
+                </div>
+
+                <!-- Kolom kanan -->
+                <form class="contact-form" onsubmit="return false">
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="message">Messages</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button class="button button-primary" type="submit">Send Message</button>
+                </form>
             </div>
         </section>
     </main>
