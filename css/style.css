@@ -592,3 +592,75 @@ a {
     font-size: 0.96rem;
     line-height: 1.6;
 }
+
+/* Projects */
+#projects .about-copy {
+    display: grid;
+    gap: 1rem;
+}
+
+.project-card {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 0.5rem);
+    background-color: var(--bg);
+    transition: border-color var(--ease), transform var(--ease);
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.project-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+}
+
+.project-card .section-index {
+    margin: 0 0 0.35rem;
+}
+
+.project-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.project-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.85rem;
+}
+
+.project-links a {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color var(--ease);
+}
+
+.project-links a:hover {
+    color: var(--accent-soft);
+}
+
+@media (max-width: 600px) {
+    .project-card {
+        grid-template-columns: 1fr;
+    }
+}
