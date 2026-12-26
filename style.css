@@ -528,3 +528,67 @@ a {
         width: 100%;
     }
 }
+
+/* sertifikat my experience */
+#experience .about-copy {
+    display: grid;
+    gap: 1rem;
+}
+
+#experience .about-copy article {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 0.5rem);
+    background-color: var(--bg-soft);
+    transition: border-color var(--ease), transform var(--ease);
+}
+
+#experience .about-copy article:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+#experience .about-copy article img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+}
+
+#experience .about-copy .section-index {
+    margin: 0 0 0.35rem;
+}
+
+#experience .about-copy h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+#experience .about-copy article p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+/* Responsif di layar HP supaya gambar pindah ke atas teks */
+@media (max-width: 600px) {
+    #experience .about-copy article {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* subtext my experience */
+.section-copy {
+    max-width: 24rem;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
