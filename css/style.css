@@ -141,7 +141,11 @@ a {
     padding: 0.7rem 1.25rem;
     font-size: 0.8rem;
     font-weight: 600;
-    transition: transform var(--ease), background-color var(--ease), border-color var(--ease), color var(--ease);
+    transition:
+        transform var(--ease),
+        background-color var(--ease),
+        border-color var(--ease),
+        color var(--ease);
 }
 
 /* efek tombol biar keangkat waktu di hover cursor */
@@ -458,7 +462,7 @@ a {
         height: 2px;
         border-radius: 999px;
         background-color: var(--text);
-        transition: transform var(--ease);
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
     }
 
     /* ngasih outline hamburger waktu di klik */
@@ -477,23 +481,49 @@ a {
         transform: translateY(-4px) rotate(-45deg);
     }
 
-    /* panel menu hamburger kondisi none biar cmn hamburger doang */
+    /* animasi menu hamburger waktu di buka */
     .nav-panel {
         position: absolute;
         top: calc(100% + 0.5rem);
         left: 0;
         right: 0;
-        display: none;
-        padding: 0.75rem 1.25rem;
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-6px);
+        padding: 0 1.25rem;
         border: 1px solid var(--border);
         border-radius: 1rem;
         background-color: rgba(17, 19, 24, 0.96);
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        transition:
+            grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1),
+            padding-block 300ms cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 220ms ease,
+            transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+            visibility 0s linear 300ms;
+    }
+
+    .nav-panel > .nav-links {
+        overflow: hidden;
     }
 
     /* munculin menu waktu di klik hamburgernya */
     .menu-toggle:checked ~ .nav-panel {
-        display: block;
+        grid-template-rows: 1fr;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        padding-block: 0.75rem;
+        transition:
+            grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+            padding-block 340ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 240ms ease,
+            transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0s;
     }
 
     /* biar menunya nyusun kebawah rapih */
@@ -507,6 +537,17 @@ a {
         display: block;
         padding-block: 0.65rem;
         font-size: 0.95rem;
+        opacity: 0;
+        transform: translateY(-4px);
+        transition:
+            opacity 200ms ease,
+            transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            color var(--ease);
+    }
+
+    .menu-toggle:checked ~ .nav-panel .nav-links a {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -695,7 +736,10 @@ a {
     color: var(--muted);
     font-size: 0.82rem;
     font-weight: 500;
-    transition: color var(--ease), border-color var(--ease), background-color var(--ease);
+    transition:
+        color var(--ease),
+        border-color var(--ease),
+        background-color var(--ease);
 }
 
 .footer-links a:hover {
@@ -738,4 +782,20 @@ a {
 /* foto */
 .hero-visual {
     animation: fadeSlideUp 650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+/* kurangi gerakan untuk aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
 }
