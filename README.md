@@ -90,8 +90,6 @@ itw2026_project1_263040099/
 
 ## AI Log
 
-Penggunaan AI dicatat sebagai bantuan untuk dokumentasi dan pembelajaran. Pastikan isi log ini disesuaikan dengan penggunaan AI yang benar-benar dilakukan selama pengerjaan project.
-
 | Tanggal | Tool | Untuk apa | Yang saya ambil |
 |---|---|---|---|
 | 2026-12-20 | Gemini | Diskusi struktur HTML semantik, pemilihan CSS Grid/Flexbox, dan konsep navigasi tanpa JavaScript | Memahami struktur dasar 5 section wajib dan penataan layout responsif |
